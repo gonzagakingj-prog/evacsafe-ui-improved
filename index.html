@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EVACSAFE – UI Prototype</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--bd:#dce3ed;--tx:#1b2a3a;--mu:#6b7c93;--pri:#1766c2;--pri2:#0f4c97;--pril:#e6f0fc;--acc:#f28c28;--ok:#2e9e5b;--dng:#d62839;--fld:#fff;--alt:#f8fafd;--hd:#eef3f9;--s1:#0a2540;--s2:#0d3358;--map:#e9f1f9;--grid:#d3dfec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--card:#16212f;--bd:#2a3a4d;--tx:#e6edf5;--mu:#93a4b8;--pri:#3b82e0;--pri2:#2f6fc4;--pril:#1e3550;--dng:#f05a68;--ok:#3dba6f;--fld:#0f1a27;--alt:#1a2736;--hd:#1b2838;--s1:#070f1a;--s2:#0b2038;--map:#131e2b;--grid:#1f2e40}}
+:root[data-theme="dark"]{--bg:#0e1621;--card:#16212f;--bd:#2a3a4d;--tx:#e6edf5;--mu:#93a4b8;--pri:#3b82e0;--pri2:#2f6fc4;--pril:#1e3550;--dng:#f05a68;--ok:#3dba6f;--fld:#0f1a27;--alt:#1a2736;--hd:#1b2838;--s1:#070f1a;--s2:#0b2038;--map:#131e2b;--grid:#1f2e40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{width:18px;height:18px;flex:none}
+.hide{display:none!important}
+/* buttons */
+.b{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:12px;border:1.2px solid transparent;font-weight:700;font-size:13px;cursor:pointer;background:var(--pri);color:#fff;white-space:nowrap}
+.b:hover{background:var(--pri2)}.b.s{background:var(--fld);color:var(--pri);border-color:var(--bd)}.b.s:hover{background:var(--pril);border-color:var(--pri)}
+.b.d{background:var(--dng)}.b.d:hover{filter:brightness(.9)}.b.a{background:var(--acc)}.b.a:hover{filter:brightness(.92)}
+.b.g{background:transparent;color:#fff}.b.g:hover{background:rgba(255,255,255,.14)}.b.w{width:100%;justify-content:center}.b:focus-visible,.nav:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* inputs */
+.in{height:40px;border:1.2px solid var(--bd);border-radius:20px;background:var(--fld);padding:0 14px;width:100%;outline:none}
+.in:focus{border:2px solid var(--pri);padding:0 13px}textarea.in{height:72px;border-radius:14px;padding:9px 14px;resize:vertical}
+.lab{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:0 0 5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 2px 8px rgba(10,37,64,.06);padding:16px 18px}
+/* login */
+#login,#logout{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.brand{background:linear-gradient(135deg,#0a2540,#145da8);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.brand:before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.06)}
+.logo{width:76px;height:76px;border-radius:23px;background:linear-gradient(135deg,#ffa64d,#e9741a);display:grid;place-items:center;margin-bottom:20px}.logo svg{width:50px;height:50px}
+.brand h1{font-size:44px;margin:0;letter-spacing:.5px}.tag{color:#ffc27a;font-weight:700}
+.feat{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:18px;padding:10px 12px;margin-top:8px}
+.feat i{width:36px;height:36px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-style:normal}.feat small{display:block;opacity:.75}
+.formside{display:grid;place-items:center;padding:24px;background:var(--bg)}.formside .card{width:min(410px,100%);padding:30px 34px}
+.formside h2{font-size:26px;margin:0}.muted{color:var(--mu);font-size:12px}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--mu);cursor:pointer;height:28px}
+.err{color:var(--dng);font-weight:700;font-size:12px;min-height:34px;margin:6px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* app shell */
+#app{display:grid;grid-template-columns:262px 1fr;height:100vh}
+aside{background:linear-gradient(180deg,var(--s1),var(--s2));color:#fff;padding:14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.bl{display:flex;align-items:center;gap:12px;padding:8px;margin-bottom:12px}.bl .logo{width:44px;height:44px;border-radius:14px;margin:0}.bl .logo svg{width:28px;height:28px}
+.bl b{font-size:21px;display:block;line-height:1.1}.bl small{opacity:.65;font-size:11px}
+.sec{font-size:10px;font-weight:700;letter-spacing:.06em;opacity:.55;margin:12px 4px 4px 10px}
+.nav{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:14px;border:0;background:none;color:rgba(255,255,255,.85);font-weight:700;cursor:pointer;text-align:left;position:relative}
+.nav:hover{background:rgba(255,255,255,.1)}.nav.on{background:var(--pri);color:#fff}.nav.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--acc)}
+.sp{flex:1}
+main{display:flex;flex-direction:column;min-width:0;height:100vh}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px 8px;gap:12px}
+header h2{margin:0;font-size:22px}.chip-u{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:30px;padding:6px 18px 6px 7px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700}
+.chip-u b{display:block;font-size:13px;line-height:1.2}.chip-u small{color:var(--mu);font-size:11px}
+#page{flex:1;overflow:auto;padding:4px 26px 14px}
+.status{display:flex;justify-content:space-between;gap:10px;padding:7px 26px;background:var(--card);border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}.status .ok{color:var(--ok);font-weight:700}
+/* components */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:30px;border:1px solid var(--bd);background:var(--card);color:var(--pri);font-weight:700;cursor:pointer}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}.pane{display:none}.pane.on{display:block}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.bar>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar .in{width:230px}.bar select.in{width:160px}
+.tw{overflow:auto;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%;min-width:560px}th{background:var(--hd);text-align:left;font-size:12px;padding:0 12px;height:38px;color:var(--mu);white-space:nowrap}
+td{padding:0 12px;height:36px}.em td{text-align:center;color:var(--mu);height:96px;font-size:13px}
+.foot{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;margin:8px 2px 0;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.stat{cursor:pointer;display:flex;justify-content:space-between;gap:8px}.stat:hover{border-color:var(--pri)}.stat small{color:var(--mu);font-weight:700;font-size:12px}.stat strong{display:block;font-size:28px;margin:2px 0}
+.ico{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.card h3{margin:0 0 10px;font-size:15px}
+.bars div.r{display:grid;grid-template-columns:80px 1fr 56px;align-items:center;gap:8px;margin:12px 0;font-size:12px;font-weight:700}.bars i{height:20px;border-radius:20px;background:var(--hd)}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}.lv .card{border-left:5px solid;padding:10px 16px}.lv small{color:var(--mu);font-weight:700}.lv b{font-size:24px;display:block}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.map{position:relative;height:430px;border-radius:24px;border:1px solid var(--bd);background:var(--map);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--mu);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+.compass{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--tx)}
+.leg{margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:10px 16px;font-size:12px;display:grid;gap:7px}
+.leg div{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.leg b{width:78px}.sw{display:inline-block;width:26px;height:5px;border-radius:5px;vertical-align:middle;margin-right:6px}
+.dot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;vertical-align:middle;font-size:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{height:32px;padding:0 15px;border-radius:30px;border:1px solid var(--bd);background:var(--card);color:var(--pri);font-weight:700;font-size:12px;cursor:pointer}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.note{font-size:12px;color:var(--mu);margin-bottom:10px}
+/* modal / toast */
+#ov{position:fixed;inset:0;background:rgba(5,12,22,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.md{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.md.sm{width:min(430px,100%)}.md h3{margin:0;font-size:18px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:16px 0}.fg .full{grid-column:1/-1}
+.ck{display:flex;align-items:center;gap:8px;height:40px}.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#1f9d57;color:#fff;font-size:15px;font-weight:700;padding:14px 26px 14px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.4);z-index:30;box-shadow:0 12px 32px rgba(0,0,0,.38);animation:tin .25s ease}
+#toast.t-warn{background:#d9730d}#toast.t-info{background:var(--pri)}
+#toast .ti{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);flex:none}
+@keyframes tin{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+/* IMPROVEMENT 3: clearer, larger search field - same look and position on every screen */
+.sf{position:relative;display:inline-flex;align-items:center}
+.sf svg{position:absolute;left:14px;color:var(--pri);pointer-events:none}
+.bar .sf .in,.sf .in{height:46px;width:340px;padding:0 14px 0 42px;border:2px solid var(--pri);font-size:14px;font-weight:600}
+.sf .in:focus{padding:0 14px 0 42px;box-shadow:0 0 0 4px rgba(23,102,194,.18)}
+/* IMPROVEMENT 3: highlighted row after saving */
+.em.flash td{background:rgba(46,158,91,.2);color:var(--ok);font-weight:700;animation:fl 5s ease forwards}
+@keyframes fl{0%,70%{background:rgba(46,158,91,.3)}100%{background:rgba(46,158,91,.08)}}
+/* IMPROVEMENT 1: hint banner */
+.hint{display:flex;align-items:center;gap:10px;border-left:5px solid var(--acc);font-size:13px;color:var(--tx);margin-bottom:12px}
+.hint svg{color:var(--acc)}
+/* IMPROVEMENT 2: prominent Compute button + instruction */
+.b.big{height:48px;font-size:15px;padding:0 26px;box-shadow:0 6px 16px rgba(242,140,40,.45);animation:pu 2.2s ease-in-out infinite}
+@keyframes pu{0%,100%{box-shadow:0 6px 16px rgba(242,140,40,.45)}50%{box-shadow:0 6px 22px rgba(242,140,40,.85)}}
+@media (prefers-reduced-motion:reduce){.b.big,#toast,.em.flash td{animation:none}}
+.cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cta .tip{font-size:13px;color:var(--tx);max-width:230px;line-height:1.3}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.steps span{display:inline-flex;align-items:center;gap:8px;background:var(--pril);color:var(--pri);border-radius:30px;padding:6px 14px 6px 6px;font-weight:700;font-size:12.5px}
+.steps i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px}
+.mm{text-align:center;display:grid;gap:12px;justify-items:center}
+@media (max-width:900px){#login,#logout{grid-template-columns:1fr}.brand{padding:28px}#app{grid-template-columns:1fr;height:auto}aside{flex-direction:row;flex-wrap:wrap}main,#page{height:auto;overflow:visible}.g2,.split{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.sec{display:none}}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<section id="login" class="hide">
+  <div class="brand">
+    <div class="logo" data-logo></div>
+    <h1>EVACSAFE</h1>
+    <div class="tag">Safer Routes. Protected Lives. Prepared Communities.</div>
+    <div style="opacity:.8">Disaster preparedness &amp; emergency response system for the barangay — official use only.</div>
+    <div class="feat"><i data-i="people"></i><div><b>Vulnerable Prioritization</b><small>Identify and rank residents who need help first</small></div></div>
+    <div class="feat"><i data-i="box"></i><div><b>Emergency Supplies</b><small>Know what resources are ready, and where</small></div></div>
+    <div class="feat"><i data-i="route"></i><div><b>Safer Routes</b><small>Hazard-aware evacuation routes on a live map</small></div></div>
+  </div>
+  <div class="formside"><form class="card" id="lf" novalidate>
+    <h2>Welcome back</h2><div class="muted" style="margin-bottom:20px">Sign in with your official EVACSAFE account</div>
+    <label class="lab" for="u">Username</label><input class="in" id="u" autocomplete="off" placeholder="Username (e.g. @sysadmin)">
+    <label class="lab" for="p" style="margin-top:14px">Password</label>
+    <div class="pw"><input class="in" id="p" type="password" placeholder="Password"><button type="button" id="eye" aria-label="Show or hide password" data-i="eye"></button></div>
+    <div class="err" id="le" role="alert"></div>
+    <button class="b w" type="submit" style="height:44px">Sign In</button>
+    <div class="row2" style="margin:14px 0 8px"><button type="button" class="b s" data-a="server"><span data-i="gear"></span>Server connection</button><button type="button" class="b s" data-a="theme"><span data-i="moon"></span><span class="tl">Dark mode</span></button></div>
+    <div class="muted" style="text-align:center">Server: not configured • EVACSAFE_DB_NEW</div>
+    <div class="muted" style="text-align:center;margin-top:10px">Authorized barangay officials only.<br>All activities are recorded in the audit log.</div>
+    <div class="muted" style="text-align:center;margin-top:10px;color:var(--pri)">Prototype: type anything in both fields to continue.</div>
+  </form></div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hide">
+  <aside id="side"></aside>
+  <main>
+    <header class="top"><div><h2 id="pt"></h2><div class="muted" id="ps"></div></div>
+      <div class="chip-u"><div class="av">S</div><div><b>System Administrator</b><small>@sysadmin • System Admin</small></div></div></header>
+    <div id="page"></div>
+    <div class="status"><span><span class="ok">● Connected</span> to database server • EVACSAFE_DB_NEW</span><span id="acc" class="ok">Full access: create, update and delete</span><span id="clk"></span></div>
+  </main>
+</div>
+
+<!-- LOGOUT -->
+<section id="logout" class="hide">
+  <div class="brand"><div class="logo" data-logo></div><h1>EVACSAFE</h1><div class="tag">Safer Routes. Protected Lives. Prepared Communities.</div></div>
+  <div class="formside"><div class="card mm" style="padding:34px">
+    <div class="ico" style="background:rgba(46,158,91,.15);color:var(--ok);width:56px;height:56px" data-i="check"></div>
+    <h2 style="margin:0">You have been signed out</h2>
+    <div class="muted">Your session has ended and the activity was recorded in the audit log.<br>Close this window or sign in with another account.</div>
+    <button class="b w" data-a="nav:login" style="height:44px">Sign in again</button>
+  </div></div>
+</section>
+
+<div id="ov" class="hide"></div><div id="toast" class="hide"></div>
+
+<script>
+const IC={
+dash:'<path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"/>',
+people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.6 0 4.2 2 4.2 5"/>',
+box:'<rect x="3" y="8" width="18" height="13" rx="2"/><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M10 13h4"/>',
+route:'<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M6 15.6C6 8 18 14 18 8.6" stroke-dasharray="3 3"/>',
+acc:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><circle cx="12" cy="10" r="2.2"/><path d="M8 16c.8-2 2.300-2.800 4-2.800s3.200.8 4 2.800"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6"/>',
+out:'<path d="M10 4H5v16h5M9 12h12M17 8l4 4-4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v5h-5"/>',
+search:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',save:'<path d="M5 4h12l3 3v13H5zM8 4v5h8V4M8 20v-6h8v6"/>',
+export:'<path d="M12 15V4M7 8l5-5 5 5M4 14v6h16v-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.600 2.600 0 1 1 3.600 2.400c-.8.400-1.100 1-1.100 1.800M12 17h.01"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900L7 7M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/>',
+moon:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>',
+check:'<path d="M5 12.500l4.500 4.500L19 7"/>',warn:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 15.500S8.500 12 8.500 9.500a3.500 3.500 0 0 1 7 0C15.500 12 12 15.500 12 15.500z"/>',
+road:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>',db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',play:'<path d="M7 4l13 8-13 8z"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'};
+const ic=(n,s=18)=>`<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LOGO='<svg viewBox="0 0 24 24" fill="#fff"><path fill-rule="evenodd" d="M12 2l9 3.200v6.800c0 5.200-3.800 8.500-9 10-5.200-1.500-9-4.800-9-10V5.200z M12 17.600C12 17.600 7.300 13 7.300 9.500a4.700 4.700 0 0 1 9.400 0C16.700 13 12 17.600 12 17.600z M12 7.600a1.900 1.900 0 1 0 0 3.800 1.900 1.900 0 1 0 0-3.800z"/></svg>';
+let auth=false;
+
+/* ---------- builders ---------- */
+const btn=(t,k,i,a)=>`<button class="b ${k}" data-a="${a}">${i?ic(i,16):''}${t}</button>`;
+const tbl=(cols,em='No records to show yet')=>`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody><tr class="em"><td colspan="${cols.length}">${em}</td></tr></tbody></table></div>`;
+const search=(ph)=>`<label class="sf">${ic('search',18)}<input class="in" placeholder="${ph}" aria-label="${ph}"></label>`;
+const sel=(...o)=>`<select class="in">${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const bar=(l,r)=>`<div class="bar"><div>${l}</div><div>${r}</div></div>`;
+const crudBar=(ent,ph)=>bar(search(ph),btn('View','s','eye','view:'+ent)+btn('Edit','s','edit','edit:'+ent)+btn('Delete','d','trash','del:'+ent)+btn('Add '+ent,'','plus','add:'+ent)+btn('','s','refresh','toast:List refreshed'));
+const crud=(ent,cols,ph)=>crudBar(ent,ph)+tbl(cols)+`<div class="foot"><span>0 records</span></div>`;
+let tn=0;
+const tabs=(items)=>{const id='t'+(tn++);return `<div data-tabs="${id}"><div class="tabs">${items.map((t,i)=>`<button class="tab ${i?'':'on'}" data-tab="${i}">${ic(t[1],16)}${t[0]}</button>`).join('')}</div>${items.map((t,i)=>`<div class="pane ${i?'':'on'}" data-pane="${i}">${t[2]}</div>`).join('')}</div>`};
+const lvl=(n,c,d)=>`<div class="card" style="border-left-color:${c}"><small>${n.toUpperCase()}</small><b>—</b><span class="muted">${d}</span></div>`;
+
+/* ---------- pages ---------- */
+const P={
+dashboard:{t:'Dashboard',s:'Situation overview',h:()=>{
+ const st=(l,sub,i,c,go)=>`<div class="card stat" data-a="nav:${go}"><div><small>${l}</small><strong>—</strong><span class="muted">${sub}</span></div><div class="ico" style="background:${c}22;color:${c}">${ic(i,22)}</div></div>`;
+ return `<div class="stats">${st('Registered residents','of the estimated population','people','var(--pri)','vulnerable')}${st('Critical &amp; high priority','critical • high','warn','var(--dng)','vulnerable')}${st('Evacuation centers','open • total capacity','shield','var(--ok)','routes')}${st('Supply alerts','low, out, expiring or expired','box','#f07b22','supplies')}${st('Road hazards','blocked • high-risk','road','#7b3fe4','routes')}</div>
+ <div class="g2"><div class="card"><h3>Vulnerability priority levels</h3><div class="bars">${[['Critical','var(--dng)'],['High','#f07b22'],['Moderate','#f2b01e'],['Low','var(--pri)']].map(x=>`<div class="r"><span>${x[0]}</span><i></i><span class="muted">0 (0%)</span></div>`).join('')}</div><div class="muted">Score thresholds: Critical ≥ 55 • High ≥ 35 • Moderate ≥ 18</div></div>
+ <div class="card"><h3>Supply alerts</h3>${tbl(['Item','Stored at','Qty','Status'])}</div></div>
+ <div class="card"><h3>Evacuation readiness by purok</h3>${tbl(['Purok','Population','Hazard exposure','Vulnerable','Evacuate to','Distance (m)','Safety','Rating','Status'])}</div>`}},
+vulnerable:{t:'Vulnerable Prioritization',s:'Residents ranked by how urgently they need help during an evacuation',h:()=>tabs([
+ ['Priority Ranking','list',`<div class="lv">${lvl('Critical','var(--dng)','Needs help first')}${lvl('High','#f07b22','Needs priority assistance')}${lvl('Moderate','#f2b01e','Needs some assistance')}${lvl('Low','var(--pri)','Can self-evacuate')}</div>`+
+  bar(search('Search name or factor...')+sel('All puroks')+sel('All levels','Critical','High','Moderate','Low'),btn('Why this score?','s','help','why')+btn('Export CSV','s','export','csv')+btn('Recalculate','s','refresh','toast:Priority ranking recalculated')+btn('Add Resident','','plus','add:Resident'))+
+  tbl(['Rank','Name','Age','Sex','Purok','Score','Level','Key risk factors','Contact'])+`<div class="foot"><span>0 of 0 residents</span><span>To edit a resident: open <b>Manage Residents</b>, select a record, then press Edit</span></div>`],
+ ['Manage Residents (Add / Edit)','people',`<div class="card hint">${ic('help',18)}<span><b>How to edit:</b> select a record, then press <b>Edit</b>. To add a new resident, press <b>Add Resident</b>.</span></div>`+bar(search('Search resident...'),btn('Add Resident','','plus','add:Resident')+btn('Edit','','edit','edit:Resident')+btn('View','s','eye','view:Resident')+btn('Delete','d','trash','del:Resident')+btn('','s','refresh','toast:List refreshed'))+tbl(['Name','Age','Sex','Purok','Mobility','Disability','Contact','Actions'],'No records yet. Each row will have its own Edit and Delete buttons in the Actions column.')+`<div class="foot"><span>0 records</span></div>`],
+ ['Criteria &amp; Weights','gear',`<div class="card note">Each criterion is converted to a value between 0 and 1, multiplied by its weight, and the weighted sum is scaled to 0–100. Levels: Critical ≥ 55, High ≥ 35, Moderate ≥ 18, otherwise Low.</div>`+bar('',btn('View','s','eye','view:Criterion')+btn('Edit','s','edit','edit:Criterion'))+tbl(['Criterion','What it measures','Weight'])]])},
+supplies:{t:'Emergency Supplies',s:'Relief goods and equipment available in the barangay',h:()=>tabs([
+ ['Inventory','box',`<div class="lv">${lvl('Total items','var(--pri)','supply records')}${lvl('Healthy stock','var(--ok)','at or above minimum')}${lvl('Low / out of stock','#f07b22','')}${lvl('Expiring / expired','var(--dng)','within 30 days or past')}</div>`+crud('Supply item',['Item','Category','Stored at','Quantity','Unit','Min. stock','Expiry','Status'],'Search supply item...')],
+ ['Categories','list',crud('Category',['Category','Items'],'Search category...')]])},
+routes:{t:'Safer Routes',s:'Hazard-aware evacuation routes from each purok to an evacuation center',h:()=>tabs([
+ ['Route Map','map',`<div class="steps"><span><i>1</i>Select purok(s)</span><span><i>2</i>Press Compute Safer Routes</span><span><i>3</i>Review routes, residents and resources</span></div>
+  <div class="card" style="padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="chips"><b style="font-size:13px">Purok(s):</b><button class="chip on" data-chip>All puroks</button><span class="muted">Your puroks appear here</span></div><div class="cta"><label class="ck"><input type="checkbox" checked> Show alternate routes</label>${btn('Export plan','s','export','csv')}<span class="tip">Select puroks, then press <b>Compute Safer Routes</b></span>${btn('Compute Safer Routes','a big','play','toast:Safer routes computed')}</div></div>
+  <div class="split"><div><div class="map"><div><div class="ico" style="margin:0 auto 8px;background:var(--pril);color:var(--pri)">${ic('map',22)}</div><b>Routes are computed automatically when this screen opens</b><div class="muted">After any change, press Compute Safer Routes to refresh them</div></div><div class="compass">N</div></div>
+  <div class="leg"><span class="muted"><b>MAP LEGEND</b></span>
+   <div><b>Locations</b><span><span class="dot" style="background:var(--pri)"></span>Purok (selected)</span><span><span class="dot" style="background:#8fa2bc"></span>Purok (not selected)</span><span><span class="dot" style="background:var(--ok)"></span>Evacuation center</span><span><span class="dot" style="background:#7a8ca3"></span>Center closed</span><span><span class="dot" style="background:#5b6b80;width:10px;height:10px"></span>Road junction</span></div>
+   <div><b>Road risk</b><span><i class="sw" style="background:#2e9e5b"></i>Safe</span><span><i class="sw" style="background:#e9ae12"></i>Caution</span><span><i class="sw" style="background:#f07b22"></i>High risk</span><span><i class="sw" style="background:#d62839"></i>Severe</span><span><i class="sw" style="background:repeating-linear-gradient(90deg,#4b5563 0 6px,transparent 6px 10px)"></i>Blocked</span></div>
+   <div><b>Routes</b><span><i class="sw" style="background:#1766c2;height:6px"></i>Recommended safe route</span><span><i class="sw" style="background:repeating-linear-gradient(90deg,#7b3fe4 0 8px,transparent 8px 14px)"></i>Alternate route</span></div></div></div>
+  <div>${tabs([['Routes','route',tbl(['Purok','Pop.','Vulnerable','Evacuate to','Distance (m)','Safety','Rating','Walk (min)','Assisted (min)','Status'])],['Vulnerable (0)','people',tbl(['Rank','Name','Age','Purok','Level','Score','Key risk factors','Evacuate to'])],['Resources (0)','box','<div class="card note">Evacuation centers assigned to the selected purok(s) and their capacity appear here.</div>'+tbl(['Evacuation center','Item','Category','Qty','Unit','Status'])]])}</div></div>`],
+ ['Road Segments','road',crud('Road segment',['From','To','Distance (m)','Condition','Hazard','Hazard level','Status'],'Search road segment...')],
+ ['Evacuation Centers','shield',crud('Evacuation center',['Evacuation center','Map node','Capacity','Status','Contact person','Contact no.'],'Search evacuation center...')],
+ ['Puroks','home',crud('Purok',['Purok','Map node','Population','Households','Hazard exposure'],'Search purok...')],
+ ['Map Nodes','map',crud('Map node',['Node','Type','Map X','Map Y'],'Search map node...')]])},
+accounts:{t:'Accounts & Access',s:'User accounts, roles and the permissions granted to them',h:()=>tabs([
+ ['User Accounts','user',bar('<span class="muted">Passwords are stored only as salted SHA-256 hashes. Accounts lock for 5 minutes after 5 wrong passwords.</span>',btn('Unlock','s','lock','toast:Account unlocked')+btn('Reset Password','s','key','reset')+btn('Edit','s','edit','edit:User')+btn('Delete','d','trash','del:User')+btn('Add User','','plus','add:User'))+tbl(['Username','Full name','Role','Status','Lock','Last login','Created'])+'<div class="foot"><span>0 accounts</span></div>'],
+ ['Roles &amp; Permissions','acc',crud('Role',['Role','Description','Users'],'Search role...')+`<div class="card" style="margin-top:12px"><div class="bar" style="margin:0 0 6px"><h3 style="margin:0">Permissions granted to the selected role</h3>${btn('Save Permissions','','save','toast:Permissions saved')}</div><div class="note">Tick what this role may do. Read is required for any other permission.</div><div class="tw"><table><thead><tr><th>Feature</th><th>Create</th><th>Read</th><th>Update</th><th>Delete</th></tr></thead><tbody>${['Vulnerable Prioritization','Emergency Supplies','Safer Routes','Manage Accounts and Access','Audit Logs'].map(f=>`<tr><td>${f}</td>${[0,1,2,3].map(()=>'<td><input type="checkbox" aria-label="permission"></td>').join('')}</tr>`).join('')}</tbody></table></div></div>`]])},
+audit:{t:'Audit Logs',s:'A record of what users did in the system',h:()=>bar(search('Search user or description...')+sel('Today','Last 7 days','Last 30 days','All time')+sel('All modules')+sel('All actions')+btn('Search','','search','toast:Search applied'),btn('Export CSV','s','export','csv')+btn('Delete selected','d','trash','del:log entries')+btn('','s','refresh','toast:Refreshed'))+tbl(['Date &amp; time','User','Action','Module','Description'])+'<div class="foot"><span>0 log entries</span><span>Showing the latest 1,000 matching entries</span></div>'}};
+
+/* ---------- forms ---------- */
+const T='t',D='d',N='n',C='c',A='a',S='s';
+const F={
+Resident:[['First name *'],['Last name *'],['Sex',S,['Male','Female']],['Birthdate *',D],['Purok *',S,['Select purok']],['Contact number'],['Street address',T,0,1],['Mobility level',S,['Independent','Assisted','Bedridden']],['Disability (PWD)',S,['None','Hearing','Visual','Physical','Intellectual','Psychosocial','Multiple']],['Dwelling type',S,['Concrete','Semi concrete','Light materials']],['Has chronic illness',C],['Needs medical equipment',C],['Pregnant',C],['Lives alone',C],['No transport to evacuate',C],['Medical / special notes',A,0,1]],
+'Supply item':[['Item name *'],['Category *',S,['Select category']],['Stored at (evacuation center) *',S,['Select center']],['Quantity on hand *',N],['Unit (kg, pcs, packs…) *'],['Minimum stock level *',N],['Expiry date (if any)',D]],
+Category:[['Category name *']],Criterion:[['Criterion'],['Weight (0 - 100) *',N]],
+'Road segment':[['From (node) *',S,['Select node']],['To (node) *',S,['Select node']],['Distance (meters) *',N],['Road condition',S,['Good','Fair','Poor']],['Hazard type',S,['None','Flood','Landslide','Debris','Bridge damage']],['Hazard level',S,['0 – Safe','1 – Caution','2 – High risk','3 – Severe']],['Road is blocked / impassable',C]],
+'Evacuation center':[['Center name *',T,0,1],['Location on map (node) *',S,['Select node']],['Capacity (persons) *',N],['Status',S,['Open','Closed','Under repair']],['Contact person'],['Contact number']],
+Purok:[['Purok name *'],['Location on map (node) *',S,['Select node']],['Population *',N],['Households *',N],['Hazard exposure of the area',S,['0 – Safe','1 – Caution','2 – High risk','3 – Severe']]],
+'Map node':[['Node name *',T,0,1],['Map X position (0 - 1000) *',N],['Map Y position (0 - 650) *',N]],
+User:[['Username *'],['Full name *'],['Role *',S,['Select role']],['Status',S,['Active','Disabled']],['Password * (min. 8 characters)','p'],['Confirm password *','p']],
+Role:[['Role name *'],['Description *',T,0,1]],
+Server:[['Server IP / host',T,0,1],['Port'],['Database'],['Database user'],['Database password','p']]};
+const fld=(f,ro)=>{const [l,t=T,o=[],full]=f,id='f'+Math.random().toString(36).slice(2,7),d=ro?'disabled':'';
+ const w=full||t==A?'full':'';
+ if(t==C)return `<label class="ck ${w}"><input type="checkbox" ${d}> ${l}</label>`;
+ let c=t==S?`<select class="in" ${d}>${o.map(x=>`<option>${x}</option>`).join('')}</select>`:t==A?`<textarea class="in" ${d}></textarea>`:`<input class="in" id="${id}" type="${t==D?'date':t==N?'number':t=='p'?'password':'text'}" ${d}>`;
+ return `<div class="${w}"><label class="lab">${l}</label>${c}</div>`};
+
+/* ---------- modal / toast ---------- */
+const ov=$('#ov');
+const closeM=()=>{ov.classList.add('hide');ov.innerHTML=''};
+const modal=(html,sm)=>{ov.innerHTML=`<div class="md ${sm?'sm':''}" role="dialog" aria-modal="true">${html}</div>`;ov.classList.remove('hide');const f=ov.querySelector('input:not([disabled]),select,button');f&&f.focus()};
+let tt;const toast=(m,k='ok')=>{const t=$('#toast');t.className='t-'+k;t.innerHTML=`<span class="ti">${ic(k=='ok'?'check':k=='warn'?'warn':'help',20)}</span><span>${m}</span>`;clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),5000)};
+const flashRow=(msg)=>{const td=[...$$('#page .em td')].find(x=>x.offsetParent!==null);if(!td)return;const old=td.textContent,tr=td.parentElement;td.textContent='\u2713 '+msg;tr.classList.add('flash');setTimeout(()=>{tr.classList.remove('flash');td.textContent=old},5000)};
+const form=(title,sub,fields,save,ro,extra='')=>modal(`<h3>${title}</h3><div class="muted">${sub}</div><div class="fg">${fields.map(f=>fld(f,ro)).join('')}</div><div class="mf">${extra}<button class="b s" data-a="close">${ro?'Close':'Cancel'}</button>${ro?'':`<button class="b" data-a="saved:${save}">${ic('save',16)}${save}</button>`}</div>`);
+const confirmM=(t,m,ok,danger,act)=>modal(`<h3>${t}</h3><p class="muted" style="font-size:13px;margin:8px 0 18px">${m}</p><div class="mf"><button class="b s" data-a="close">Cancel</button><button class="b ${danger?'d':''}" data-a="${act}">${ok}</button></div>`,1);
+
+/* ---------- shell / navigation ---------- */
+const NAV=[['dashboard','Dashboard','dash'],null,['vulnerable','Vulnerable Prioritization','people'],['supplies','Emergency Supplies','box'],['routes','Safer Routes','route'],null,['accounts','Accounts & Access','acc'],['audit','Audit Logs','clip']];
+const themeBtn=()=>Theme.dark()?'Light mode':'Dark mode';
+const Theme={dark:()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches},toggle(){document.documentElement.dataset.theme=this.dark()?'light':'dark';$$('.tl').forEach(e=>e.textContent=themeBtn());$$('[data-themeic]').forEach(e=>e.innerHTML=ic(this.dark()?'sun':'moon'));}};
+function buildSide(cur){
+ const sec=['OVERVIEW','MAIN FEATURES','ADMINISTRATION'];let si=0;
+ $('#side').innerHTML=`<div class="bl"><div class="logo">${LOGO}</div><div><b>EVACSAFE</b><small>Barangay DRRM System</small></div></div>`+
+  `<div class="sec">${sec[si++]}</div>`+NAV.map(n=>n?`<button class="nav ${n[0]==cur?'on':''}" data-a="nav:${n[0]}">${ic(n[2],20)}${n[1]}</button>`:`<div class="sec">${sec[si++]}</div>`).join('')+
+  `<div class="sp"></div><button class="b g" data-a="theme"><span data-themeic>${ic(Theme.dark()?'sun':'moon')}</span><span class="tl">${themeBtn()}</span></button><button class="b g" data-a="help">${ic('help',16)}Help &amp; Guide</button><button class="b a w" data-a="logout">${ic('out',16)}Log out</button>`;
+}
+function show(r){
+ const scr=['login','logout'].includes(r)?r:'app';
+ if(scr=='app'&&!auth){location.hash='#login';return}
+ $('#login').classList.toggle('hide',scr!='login');$('#logout').classList.toggle('hide',scr!='logout');$('#app').classList.toggle('hide',scr!='app');
+ closeM();
+ if(scr=='app'){const p=P[r]||P.dashboard,k=P[r]?r:'dashboard';buildSide(k);$('#pt').textContent=p.t;$('#ps').textContent=p.s;$('#page').innerHTML=p.h();$('#page').scrollTop=0;
+  $('#acc').textContent='Full access: create, update and delete'}
+ $$('.tl').forEach(e=>e.textContent=themeBtn());$$('[data-logo]').forEach(e=>e.innerHTML=LOGO);$$('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
+ if(scr=='app'&&r=='routes'&&!window._auto){window._auto=1;setTimeout(()=>toast('Safer routes computed automatically','info'),400)}
+ document.title='EVACSAFE – '+(scr=='app'?(P[r]||P.dashboard).t:scr=='login'?'Sign in':'Signed out');
+}
+const route=()=>show((location.hash||'#login').slice(1));
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-tab]');
+ if(tab){const w=tab.closest('[data-tabs]');w.querySelectorAll(':scope>.tabs>.tab').forEach(b=>b.classList.toggle('on',b==tab));w.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane==tab.dataset.tab));return}
+ const ch=e.target.closest('[data-chip]');if(ch){ch.classList.toggle('on');return}
+ if(e.target==ov){closeM();return}
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const [a,v]=[el.dataset.a.split(':')[0],el.dataset.a.split(':').slice(1).join(':')];
+ ({nav:()=>location.hash='#'+v,toast:()=>toast(v,/refresh|exported|export/i.test(v)?'info':'ok'),close:closeM,theme:()=>Theme.toggle(),
+  saved:()=>{closeM();if(v.startsWith('Nothing')){toast(v,'warn');return}
+   if(v=='Save Changes'){toast('Changes saved successfully');flashRow('Record updated \u2013 the updated row is highlighted here')}
+   else if(v.startsWith('Save ')&&v!='Save'){toast(v.slice(5)+' added successfully');flashRow('New record added \u2013 the new row is highlighted here')}
+   else toast(v=='Save'?'Settings saved successfully':v+' completed')},
+  add:()=>form('Add '+v,'Fields marked * are required',F[v]||[],'Save '+v),
+  edit:()=>form('Edit '+v,'Fields marked * are required',F[v]||[['Weight (0 - 100) *',N]],'Save Changes'),
+  view:()=>form('View '+v,'Read-only details',F[v]||[['Weight (0 - 100)',N]],'',true),
+  del:()=>confirmM('Delete '+v.toLowerCase()+'?','The selected record will be permanently deleted. This action cannot be undone.','Delete',true,'saved:Nothing selected in this prototype'),
+  reset:()=>form('Reset password','Set a new password for the selected user',[['New password * (min. 8 characters)','p'],['Confirm password *','p']],'Reset Password'),
+  server:()=>form('Server connection','Database server used by EVACSAFE',F.Server,'Save',false,`<button class="b s" data-a="toast:Connection test (prototype)">${ic('db',16)}Test connection</button>`),
+  csv:()=>toast('Export to CSV (prototype)','info'),why:()=>toast('Select a resident first','warn'),
+  help:()=>modal(`<h3>Help &amp; Guide</h3><p class="muted" style="font-size:13px;line-height:1.6;margin:10px 0 16px">Dashboard: a quick look at risks, supplies and readiness.<br>Vulnerable Prioritization: residents ranked by a weighted score.<br>Emergency Supplies: stock per evacuation center.<br>Safer Routes: choose puroks, then Compute. The legend explains the map colors.<br>Press Esc to close any form.</p><div class="mf"><button class="b" data-a="close">Close</button></div>`,1),
+  logout:()=>confirmM('Log out?','You will be returned to the sign-in screen.','Log out',false,'dologout'),
+  dologout:()=>{auth=false;closeM();location.hash='#logout'}}[a]||(()=>{}))();
+});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});
+$('#lf').addEventListener('submit',e=>{e.preventDefault();const u=$('#u').value.trim(),p=$('#p').value,m=$('#le');
+ if(!u){m.textContent='Please enter your username.';$('#u').focus();return}
+ if(!p){m.textContent='Please enter your password.';$('#p').focus();return}
+ m.textContent='';auth=true;$('#p').value='';location.hash='#dashboard'});
+$('#eye').addEventListener('click',()=>{const p=$('#p');p.type=p.type=='password'?'text':'password'});
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=new Date().toLocaleString([], {weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})},1000);
+route();
+</script>
+</body>
+</html>
